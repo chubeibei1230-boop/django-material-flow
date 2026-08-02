@@ -1,0 +1,77 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("materials", views.create_material, name="material-create"),
+    path(
+        "materials/<int:material_id>/archive",
+        views.archive_material,
+        name="material-archive",
+    ),
+    path(
+        "materials/<int:material_id>/versions",
+        views.create_version,
+        name="version-create",
+    ),
+    path(
+        "materials/<int:material_id>/version-history",
+        views.list_version_history,
+        name="version-history",
+    ),
+    path(
+        "materials/<int:material_id>/current-publication",
+        views.get_current_publication,
+        name="current-publication",
+    ),
+    path(
+        "materials/<int:material_id>/publication-history",
+        views.list_publication_history,
+        name="publication-history",
+    ),
+    path(
+        "versions/<int:version_id>/submit",
+        views.submit_for_review,
+        name="version-submit",
+    ),
+    path(
+        "versions/<int:version_id>/comments",
+        views.add_comment,
+        name="version-comment",
+    ),
+    path(
+        "versions/<int:version_id>/approve",
+        views.approve_version,
+        name="version-approve",
+    ),
+    path(
+        "versions/<int:version_id>/reject",
+        views.reject_version,
+        name="version-reject",
+    ),
+    path(
+        "versions/<int:version_id>/publish",
+        views.publish_version,
+        name="version-publish",
+    ),
+    path(
+        "versions/<int:version_id>/withdraw",
+        views.withdraw_version,
+        name="version-withdraw",
+    ),
+    path(
+        "stats/pending-reviews",
+        views.pending_review_stats,
+        name="pending-review-stats",
+    ),
+    path(
+        "stats/business-lines",
+        views.business_line_stats,
+        name="business-line-stats",
+    ),
+    path(
+        "consistency-check",
+        views.consistency_check,
+        name="consistency-check",
+    ),
+]
